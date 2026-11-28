@@ -5,7 +5,7 @@ const HOME = 'bazzbooks.store';
 const SITE = 'https://' + HOME;
 const WAYL = 'https://api.thewayl.com/api/v1';
 const MAX_DL = 5; // downloads allowed per paid order (stops a shared link)
-const PRICE_IQD = 151500; // about $99.99 at 1,515 IQD per USD (Nov 2026) (Wayl takes IQD only)
+const PRICE_IQD = 45435; // about $29.99 at 1,515 IQD per USD (Nov 2026) (Wayl takes IQD only)
 
 // page slug -> PDF file name in the private R2 bucket "bazz-books"
 const BOOKS = {
