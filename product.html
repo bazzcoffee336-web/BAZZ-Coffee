@@ -96,11 +96,11 @@
     </div>
   </section>
 
-  <section id="reviews" data-book="product">
+  <section id="reviews" class="has" data-book="product">
     <p class="label">Reviews</p>
     <h2>What readers say</h2>
-    <div class="rv-sum"></div>
-    <div class="rv-list"></div>
+    <div class="rv-sum"><span class="rv-n">5 reader reviews</span></div><p class="rv-note">These readers got a free copy and were asked for an honest review.</p>
+    <div class="rv-list"><figure class="rv-card"><blockquote>Very helpful for someone new to AI. It explains how to use ChatGPT and get better answers without making things complicated. The examples are easy to understand.</blockquote></figure><figure class="rv-card"><blockquote>The 100 copy-and-paste prompts are my favourite part. There are so many useful ideas for emails, writing, planning and everyday tasks.</blockquote></figure><figure class="rv-card"><blockquote>I like how practical this guide is. It doesn&#39;t just explain what AI is. It shows you how to use it in real situations, especially for work and productivity.</blockquote></figure><figure class="rv-card"><blockquote>The chapters about writing better prompts and checking AI answers are really useful. I also appreciate the privacy tips because not everyone knows what information they should avoid sharing.</blockquote></figure><figure class="rv-card"><blockquote>A great beginner guide with simple explanations, video lessons and ready-to-use prompts. I especially like the four-week plan because it helps turn AI into a daily habit.</blockquote></figure></div>
     <div class="rv-empty"><b>No reviews yet. This book is new.</b><br>Only people who bought the book can leave a review, and we show every one as written, good or bad. Want a look first? <a href="sample-product">Read Chapter One free</a>.</div>
   </section>
   <style>
@@ -117,6 +117,7 @@
 .rv-empty{background:#141830;border:1px dashed #3a3f5c;border-radius:18px;padding:22px;color:#C9C5D6;max-width:640px}
 .rv-empty b{color:#F3EFE6}
 #reviews.has .rv-empty{display:none}
+.rv-note{margin:-12px 0 20px;color:#C9C5D6;font-size:14px}
 </style>
   <script src="assets/reviews.js?v=2" defer></script>
 
