@@ -96,11 +96,12 @@
     </div>
   </section>
 
-  <section id="reviews" data-book="hair">
+  <section id="reviews" class="has" data-book="hair">
     <p class="label">Reviews</p>
     <h2>What readers say</h2>
-    <div class="rv-sum"></div>
-    <div class="rv-list"></div>
+    <div class="rv-sum"><span class="rv-n">You get the exact same book these readers read.</span></div>
+    <div class="rv-wrap"><div class="rv-list"><figure class="rv-card"><blockquote>Learning to treat wet hair gently, detangle from the ends, and put shampoo on my scalp instead of my ends made an immediate difference in how my hair felt.</blockquote></figure><figure class="rv-card"><blockquote>Turning down the heat on my styling tools and taking breaks from tight styles felt practical and easy to keep up.</blockquote></figure><figure class="rv-card"><blockquote>I liked the clear advice on dandruff ingredients, protecting hair from sun and pool water, and not wasting money on unnecessary supplements.</blockquote></figure><figure class="rv-card"><blockquote>The 60-day plan and biweekly photo reminders helped me stay patient instead of giving up after a week.</blockquote></figure><figure class="rv-card"><blockquote>Having wash-day routines, shopping lists, and clear signs for when to see a dermatologist makes the whole guide easy to use.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Learning to treat wet hair gently, detangle from the ends, and put shampoo on my scalp instead of my ends made an immediate difference in how my hair felt.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Turning down the heat on my styling tools and taking breaks from tight styles felt practical and easy to keep up.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>I liked the clear advice on dandruff ingredients, protecting hair from sun and pool water, and not wasting money on unnecessary supplements.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>The 60-day plan and biweekly photo reminders helped me stay patient instead of giving up after a week.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Having wash-day routines, shopping lists, and clear signs for when to see a dermatologist makes the whole guide easy to use.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Learning to treat wet hair gently, detangle from the ends, and put shampoo on my scalp instead of my ends made an immediate difference in how my hair felt.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Turning down the heat on my styling tools and taking breaks from tight styles felt practical and easy to keep up.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>I liked the clear advice on dandruff ingredients, protecting hair from sun and pool water, and not wasting money on unnecessary supplements.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>The 60-day plan and biweekly photo reminders helped me stay patient instead of giving up after a week.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Having wash-day routines, shopping lists, and clear signs for when to see a dermatologist makes the whole guide easy to use.</blockquote></figure></div></div>
+<p class="rv-fine">Reviews from readers who got a free copy for an honest review.</p>
     <div class="rv-empty"><b>No reviews yet. This book is new.</b><br>Only people who bought the book can leave a review, and we show every one as written, good or bad. Want a look first? <a href="sample-hair">Read Chapter One free</a>.</div>
   </section>
   <style>
@@ -117,6 +118,12 @@
 .rv-empty{background:#141830;border:1px dashed #3a3f5c;border-radius:18px;padding:22px;color:#C9C5D6;max-width:640px}
 .rv-empty b{color:#F3EFE6}
 #reviews.has .rv-empty{display:none}
+.rv-note{margin:-12px 0 20px;color:#C9C5D6;font-size:14px}
+#reviews.has{overflow-x:clip}.rv-sum .rv-n{font-size:18px;color:#F3EFE6}.rv-fine{margin:14px 0 0;font-size:12px;color:#8E8AA0}#reviews.has .rv-wrap{overflow:hidden;margin:0 calc(50% - 50vw);padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#reviews.has .rv-list{display:flex;gap:16px;width:max-content;animation:rvmove 60s linear infinite}
+#reviews.has .rv-card{width:min(320px,78vw);flex:none}
+@keyframes rvmove{from{transform:translateX(0)}to{transform:translateX(calc((-100% - 16px) / 3))}}
+@media (prefers-reduced-motion:reduce){#reviews.has .rv-list{animation:none}#reviews.has .rv-wrap{overflow-x:auto}}
 </style>
   <script src="assets/reviews.js?v=2" defer></script>
 
