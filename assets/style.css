@@ -886,3 +886,4 @@ main>section:not(.eg):not(.hero){content-visibility:auto;contain-intrinsic-size:
 .eg-bird,.eg-side{will-change:transform,opacity;backface-visibility:hidden}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sx-who{margin:26px 0 22px;padding:18px 20px;border-left:3px solid #D485FC;background:rgba(212,133,252,.08);border-radius:0 12px 12px 0}.sx-who p{margin:0 0 8px}.sx-who p:last-child{margin:0}.sx-who-k{font:800 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.8}.sx-who a{color:inherit;text-decoration:underline}
