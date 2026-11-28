@@ -96,11 +96,12 @@
     </div>
   </section>
 
-  <section id="reviews" data-book="career">
+  <section id="reviews" class="has" data-book="career">
     <p class="label">Reviews</p>
     <h2>What readers say</h2>
-    <div class="rv-sum"></div>
-    <div class="rv-list"></div>
+    <div class="rv-sum"><span class="rv-n">You get the exact same book these readers read.</span></div>
+    <div class="rv-wrap"><div class="rv-list"><figure class="rv-card"><blockquote>Instead of telling me to send 100 resumes, it showed me how to pick a target role, fix my resume for ATS, and focus on quality applications.</blockquote></figure><figure class="rv-card"><blockquote>The STAR story method and simple scripts made it way easier to prepare answers without freezing up.</blockquote></figure><figure class="rv-card"><blockquote>Having message scripts for reaching out, following up, and talking about salary saved me so much overthinking.</blockquote></figure><figure class="rv-card"><blockquote>Every chapter ends with one small task you can actually finish the same day.</blockquote></figure><figure class="rv-card"><blockquote>The tips on fake job listings and keeping a weekly routine kept me motivated and protected.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Instead of telling me to send 100 resumes, it showed me how to pick a target role, fix my resume for ATS, and focus on quality applications.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>The STAR story method and simple scripts made it way easier to prepare answers without freezing up.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Having message scripts for reaching out, following up, and talking about salary saved me so much overthinking.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Every chapter ends with one small task you can actually finish the same day.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>The tips on fake job listings and keeping a weekly routine kept me motivated and protected.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Instead of telling me to send 100 resumes, it showed me how to pick a target role, fix my resume for ATS, and focus on quality applications.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>The STAR story method and simple scripts made it way easier to prepare answers without freezing up.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Having message scripts for reaching out, following up, and talking about salary saved me so much overthinking.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>Every chapter ends with one small task you can actually finish the same day.</blockquote></figure><figure class="rv-card" aria-hidden="true"><blockquote>The tips on fake job listings and keeping a weekly routine kept me motivated and protected.</blockquote></figure></div></div>
+<p class="rv-fine">Reviews from readers who got a free copy for an honest review.</p>
     <div class="rv-empty"><b>No reviews yet. This book is new.</b><br>Only people who bought the book can leave a review, and we show every one as written, good or bad. Want a look first? <a href="sample-career">Read Chapter One free</a>.</div>
   </section>
   <style>
@@ -117,6 +118,12 @@
 .rv-empty{background:#141830;border:1px dashed #3a3f5c;border-radius:18px;padding:22px;color:#C9C5D6;max-width:640px}
 .rv-empty b{color:#F3EFE6}
 #reviews.has .rv-empty{display:none}
+.rv-note{margin:-12px 0 20px;color:#C9C5D6;font-size:14px}
+#reviews.has{overflow-x:clip}.rv-sum .rv-n{font-size:18px;color:#F3EFE6}.rv-fine{margin:14px 0 0;font-size:12px;color:#8E8AA0}#reviews.has .rv-wrap{overflow:hidden;margin:0 calc(50% - 50vw);padding:4px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#reviews.has .rv-list{display:flex;gap:16px;width:max-content;animation:rvmove 60s linear infinite}
+#reviews.has .rv-card{width:min(320px,78vw);flex:none}
+@keyframes rvmove{from{transform:translateX(0)}to{transform:translateX(calc((-100% - 16px) / 3))}}
+@media (prefers-reduced-motion:reduce){#reviews.has .rv-list{animation:none}#reviews.has .rv-wrap{overflow-x:auto}}
 </style>
   <script src="assets/reviews.js?v=2" defer></script>
 
