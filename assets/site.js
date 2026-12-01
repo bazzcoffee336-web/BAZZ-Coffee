@@ -19,7 +19,7 @@
     if (agree) { const sync = () => { sendBtn.disabled = !agree.checked; }; agree.addEventListener('change', sync); sync(); }
     // buy mode (Wayl): on while testing only with ?buy=1 in the address
     const buyMode = /[?&]buy=1/.test(location.search) || form.hasAttribute('data-buy');
-    if (buyMode) { sendBtn.textContent = 'Buy now'; form.classList.add('paying'); }
+    if (buyMode) { sendBtn.textContent = 'Invest now'; form.classList.add('paying'); }
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (buyMode) {
