@@ -60,6 +60,10 @@ v1 = shipped clip (tmp/girl3d_silent.mp4). v2 = paused premium upgrade (bigger e
 - **Studying a reference video:** per shot, how it was made (11 types), what is layered on top, real vs
   generated footage, voice/music/effects, the narrative role of each shot; evidence for every claim,
   "to confirm" when unsure. Never start paid generation without the owner's yes.
+- **Craft (3D and edits):** something moves on frame 0; one lens per film, no zooms, one eased curve per camera move;
+  light with a motivated key + soft fill + visible practicals, dark corners; anticipation/overshoot/settle;
+  actions land on their word (1-2 frames early); the call to action lives inside the scene; captions out of the
+  top 12% and bottom 10%; stills -> preview -> final, estimate render time first, check the encoded file.
 - **Sound effects:** only with the owner's OK (rule: voice only, no music); CC0 from Openverse, ducked under the voice.
 
 ## Lessons (avoid repeating these)

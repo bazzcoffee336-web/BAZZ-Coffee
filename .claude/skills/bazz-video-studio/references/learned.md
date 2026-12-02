@@ -62,3 +62,57 @@ can be the chapter's theme. Kurdish versions keep the same structure.
 - **BAZZ rule check:** the owner wants **voice only, no music**. Sound effects are not music, but ask the
   owner before adding any; if yes, keep them subtle and CC0. Not installed yet (hosts: api.openverse.org and
   the file hosts, e.g. upload.wikimedia.org, cdn.freesound.org, need allowing).
+
+## 5. "3D Animator" skill (code-only cinematic 3D: three.js rendered frame by frame in headless Chrome)
+Shared as 3d-animator.zip (SKILL.md + references + a starter kit + recipes: flight-deck, departure-board,
+ten-looks with 50 shader looks). Not installed or run here yet (needs the owner's OK to run third-party code;
+Node 20+, puppeteer + three.js, ffmpeg; slow without a GPU). The craft rules apply to our Blender work too:
+- **Every frame is a pure function of time** (no clocks, no unseeded randomness, no state between frames):
+  any frame renders alone, one shot can be re-rendered and spliced. Seek test: a single re-rendered frame must
+  match that frame of the MP4 (PSNR > 40 dB).
+- **Quality from sub-frames** (motion blur over a 180° shutter, depth of field on a lens disc, jittered lights for
+  soft shadows, sub-pixel AA). n=16 stills, 4-8 previews, 48 final. (Cycles does this per sample.)
+- **Camera:** one lens (vertical FOV) for the whole film, never zoom: 35-40° = product feel, 50-55° = "in the room".
+  Each move = one Bezier rail + one eased progress value; the look-at target blends with the same value.
+  Curved paths (dolly + slight orbit) read as a real operator. Hold 0.3-0.5 s at the start/end of a move,
+  cut on motion, measure camera speed per frame and smooth spikes. Small apertures (4-10 mm at desk scale);
+  huge blur = miniature. End on a slow push into the hero object.
+- **Light like a real room:** one strong key with a reason (sun through blinds: slats between sun and set paint
+  stripes = instant cinematic), a cool soft sky fill, visible practicals (lamp, screen) that switch on with a
+  flicker + a click sound, 200-400 dust motes drifting 12-40 mm/s in the beam. Dark corners are good; flat is
+  the enemy. Off-white not pure white; roughness matters more than colour. Never leave a window blank.
+  Render linear HDR, grade once: tiny chromatic fringe, ACES, vignette, fine grain; bloom only above 1.
+- **Motion:** anticipation -> action -> overshoot -> settle (damped spring); heavy things start and stop slow;
+  squash keeps volume; landings jiggle what they land on; secondary motion small and phase-offset per object;
+  stagger groups 2-4 frames; every action starts on its word or 1-2 frames before it; leave a 6-10 frame
+  breath after a big moment.
+- **Hook: something moves on frame 0.** A test cut that opened on a still lost ~80% of viewers by second 3.
+  A squishy pop-in (grow in 0.25 s, squash on landing, next object 0.2 s later) beats a busy assembly.
+- **The ask lives inside the scene** (a screen types "COMMENT <keyword>"), not a sticker on top; also put it in
+  the post caption's first line.
+- **Sound:** voice first at natural speed (never time-stretch; re-take a bad word); word timings -> word-by-word
+  captions (Whisper lands ~0.15-0.3 s early: check against the loudness curve); one effect per visible action,
+  1-8 kHz content so it survives phone speakers; effects bus peaks < -10 dBFS; master -14 LUFS, -1.5 dB peak;
+  listen on a phone. (BAZZ: voice only unless the owner OKs effects.)
+- **Captions:** keep out of the bottom 10% and top 12% (phone app UI); highlight 1-2 key words.
+- **Render discipline:** stills -> fast preview -> final; estimate time from 30 frames before a long render;
+  check the encoded file (frame count, duration, `blackdetect`), read the log for shader errors,
+  re-render only the changed range.
+- **Presenting a 16:9 film as a reel:** film a laptop playing it with a phone (real light, real hand), or
+  composite into a laptop photo with real phone shake; titles stay still; never fake wobble.
+- **Mistakes to avoid:** rebuilding when a small change was asked; mixing camera/prop changes into a lighting
+  pass; tuning numbers instead of judging by eye; speeding up the voice; sub-bass whooshes; raising the master
+  to fix one quiet effect; copyrighted clips/logos; caches that remember the last frame.
+
+## 6. "Vault" recipe (14.9 s comment-game reel)
+- One continuous macro shot of a vault door; the voice says "Watch the dial... There... There... Got it" and never
+  says the digits: **the call to action is the game** (viewers rewatch to find 3 numbers and comment them).
+- Rules that keep the game honest: no other numerals anywhere, nothing keeps a found digit on screen, the cover
+  frame shows no answer, three rests only, each rest held 18-19 frames on its word.
+- Everything (dial angles, ticks, lamps, camera) is computed from the word times, so a new voice take only needs
+  new word times. 26 camera moves (3-7 frame snaps, drifting holds, one accelerating dive); one calm stretch
+  where the reading must happen.
+- Sound: one clack 0.06 s **before** each landing word; a continuous ratchet measured against the music (it was
+  inaudible 17 dB under the bed); voice uncut on top.
+- BAZZ idea: a skincare "watch closely" reel, e.g. the order of three products is shown but never said,
+  viewers comment the order.
