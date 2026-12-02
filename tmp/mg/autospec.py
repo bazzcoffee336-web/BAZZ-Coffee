@@ -13,7 +13,10 @@ def build(name,W,ch1,book):
         cur.append(w)
         if re.search(r'[.?!]$',w[2]):sents.append(cur);cur=[]
     if cur:sents.append(cur)
-    txt=lambda s:' '.join(w[2] for w in s)
+    def clean(t):
+        t=re.sub(r'\s+([.,!?])',r'\1',t);t=re.sub(r'\b([ap])\s?\.\s?m\.',r'\1.m.',t)
+        t=re.sub(r'(\d)\s?\.(\d\d)\b',r'\1:\2',t);t=re.sub(r'\b(\d), (\d\d)\b(?!,)',r'\1:\2',t);return t
+    txt=lambda s:clean(' '.join(w[2] for w in s))
     # drop the CTA sentence on chapter 1
     end_t=W[-1][1]
     if ch1:
@@ -32,13 +35,16 @@ def build(name,W,ch1,book):
         T=txt(g).strip()
         sec={'t':round(t,2)}
         m=re.match(r'(Step (\d+)[.:]?)\s*(.*)',T,re.I)
-        if gi==0 and re.match(r'chapter',T,re.I):
+        mc=re.match(r'^(?:Chapter\s*)?(\d+)[.:]\s+(.*)',T,re.I) if gi==0 else None
+        if mc: sec['label']='CHAPTER '+mc.group(1);T=mc.group(2);sec['anim']='hook'
+        elif gi==0 and re.match(r'chapter',T,re.I):
             mm=re.match(r'(Chapter \w+[.:]?)\s*(.*)',T,re.I);sec['label']=mm.group(1).rstrip('.:').upper();T=mm.group(2) or T;sec['anim']='hook'
         elif m: sec['label']='STEP '+m.group(2);T=m.group(3) or T;sec['anim']='focus';sec['sym']=m.group(2)
         elif re.match(r'do it today',T,re.I):
             T=re.sub(r'^do it today[.:]?\s*','',T,flags=re.I);sec['label']='DO IT TODAY'
             parts=[p.strip(' .') for p in re.split(r',| and |\. ',T) if len(p.strip())>2][:4]
-            sec['anim']='checklist';sec['p']={'items':[p[:26] for p in parts[:3]]}
+            cut=lambda p:p if len(p)<=30 else p[:30].rsplit(' ',1)[0]
+            sec['anim']='checklist';sec['p']={'items':[cut(p) for p in parts[:3]]}
         elif re.match(r'small steps',T,re.I):
             sec['anim']='end';sec['lines']=['Small steps.','Every day.'];sec['hl']=['Every','day.']
             if not ch1: sec['sub']='bazzbooks.store'
@@ -46,7 +52,8 @@ def build(name,W,ch1,book):
         elif gi==0: sec['anim']='hook'
         else:
             a=None
-            if T.count(',')>=2 and len(T)<120: a='tags';sec['p']={'items':[p.strip(' .')[:18] for p in T.split(',')][:5]}
+            ps=[p.strip(' .') for p in T.split(',')]
+            if len(ps)>=3 and all(len(p)<=20 for p in ps): a='tags';sec['p']={'items':ps[:5]}
             if not a:
                 for k,rx in KW:
                     if re.search(rx,T,re.I) and k not in used[-3:]: a=k;break
