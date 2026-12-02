@@ -39,6 +39,20 @@ v1 = shipped clip (tmp/girl3d_silent.mp4). v2 = paused premium upgrade (bigger e
 - Light: start low (AgX, exposure about -0.35); bright pastel scenes look cheap. Use a beauty light by the camera for eye catchlights and warm rims for the hair.
 - Test cheaply: stills at 50% / 12 samples, then a whole-clip pass at 37% / 4 samples, then the final render.
 
+## Edit template: scripts/bazz_edit.py (FFmpeg only)
+Silent master + optional voice + optional SRT -> finished 1080x1920 chapter video:
+navy/gold intro card (title in Playfair Display, chapter in Inter, gold rule drawing itself) ->
+master with burned-in captions -> BAZZ outro card (brand + bazzbooks.store), 0.5 s crossfades.
+```
+python3 scripts/bazz_edit.py --video master.mp4 --voice voice.wav --srt captions.srt \
+  --chapter "Chapter 2 · The Gentle Cleanse" --out final.mp4      # add --rtl for Kurdish captions
+```
+- Voice and caption times are relative to the **master**; the script shifts the voice by the intro, so lines timed to the master stay in sync. It prints where the master starts.
+- Voice is levelled to -16 LUFS (EBU R128 `loudnorm`), no music; a silent stereo track is added when there is no voice.
+- Captions: SRT is converted to ASS at 1080x1920 (pixel units; FFmpeg's `force_style` on SRT mis-places them), centred in the empty backdrop above her head (`--cap-pos bottom` for other footage). Kurdish/Arabic script uses Noto Sans Arabic and renders right-to-left.
+- Fonts (OFL) come from Google Fonts on first run, cached in `~/.cache/bazz-fonts`.
+- Options: `--title`, `--brand`, `--cta`, `--intro`, `--outro`, `--crf`.
+
 ## Delivery
 - Final: 720x1280 render, Lanczos-upscaled with `ffmpeg -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart -an`.
 - Also 2-3 stills (`-q:v 2` JPG) of the key moments.
