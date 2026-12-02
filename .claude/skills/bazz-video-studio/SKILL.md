@@ -50,6 +50,18 @@ Run each step as `venv/bin/python -I script.py <args>`.
 `studio_reference.py` is the original navy/gold studio set.
 v1 = shipped clip (tmp/girl3d_silent.mp4). v2 = paused premium upgrade (bigger eyes via eye-region sculpt, rounder face, iris streaks, front hair locks, cloth folds, beauty + hair lights): check close-ups before using it.
 
+## How we work (from the owner's sources; details in references/learned.md)
+- **Scripts:** contrarian hook (first 3 s) -> real problem -> cause and effect -> one quotable punchline ->
+  brief solution -> one-word comment CTA.
+- **Production:** voice first (it sets shot lengths) -> 30-second sample -> fix stills before rendering video ->
+  full render -> watch and listen to the whole thing once.
+- **Blind critic after every render:** score stills only (never the script) on hook, story clarity,
+  character rendering, acting, world, camera, light & colour, polish (1-10); fix the weakest axis, re-render.
+- **Studying a reference video:** per shot, how it was made (11 types), what is layered on top, real vs
+  generated footage, voice/music/effects, the narrative role of each shot; evidence for every claim,
+  "to confirm" when unsure. Never start paid generation without the owner's yes.
+- **Sound effects:** only with the owner's OK (rule: voice only, no music); CC0 from Openverse, ducked under the voice.
+
 ## Lessons (avoid repeating these)
 - Hands to face: place the **palm** on the cheek point with fingers toward the temple; fingertip contacts read as fists, centred palms as "covering the mouth".
 - Contact points must follow the head: compute them at rest, then transform by `head_pose @ head_rest.inverted()` for that frame.
