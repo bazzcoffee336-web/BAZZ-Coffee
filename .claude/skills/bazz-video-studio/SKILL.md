@@ -23,8 +23,8 @@ description: The owner's video, editing, 3D and graphic-design studio rules and 
 - FFmpeg 6.1 and ImageMagick 6.9 (`convert`) are installed.
 - The environment "BAZZ website (Blender)" setup script installs: `yt-dlp` + `deno`, `blender-python` (bpy),
   and the studio tools in `/opt/studio` (run Python with `studio-python`): auto-editor, scenedetect,
-  OpenTimelineIO, MoviePy, OpenCV, Pillow, rembg, faster-whisper, kokoro-onnx (+ models in `/opt/studio/models`), Inkscape.
-  No GPU here: Real-ESRGAN / RIFE / Demucs are for the owner's PC.
+  OpenTimelineIO, MoviePy, OpenCV, Pillow, rembg, faster-whisper, kokoro-onnx (+ models in `/opt/studio/models`), Inkscape; and `demucs`.
+  No GPU here: Real-ESRGAN (upscaling) and RIFE (slow motion) are for the owner's PC.
 
 ### Studio tools, quick use
 - **Captions / transcripts:** faster-whisper `WhisperModel('small', device='cpu', compute_type='int8', download_root='/opt/studio/models/whisper')`, `transcribe(path, word_timestamps=True)` -> write SRT for `bazz_edit.py`. Whisper has **no Kurdish**: Kurdish subtitles are written and checked by a person. `studio-python` sets `HF_HUB_DISABLE_XET=1` (the Xet download hosts are not allowed); `av` is pinned `<19` because PyAV 19 breaks faster-whisper 1.2.1.
@@ -34,6 +34,7 @@ description: The owner's video, editing, 3D and graphic-design studio rules and 
 - **Cut-outs:** `rembg.remove(PIL.Image)` (u2net model, downloaded on first use).
 - **Timelines for Resolve:** build with OpenTimelineIO, export `.otio` / FCP XML; the owner opens it in Resolve.
 - **Vector graphics:** `inkscape in.svg --export-type=png --export-width=1080`.
+- **Voice/music separation:** `demucs --two-stems=vocals -o sep in.wav` -> `sep/htdemucs/<name>/vocals.wav` + `no_vocals.wav` (CPU-only PyTorch in `/opt/demucs`; about real time on CPU). Use it to clean music out of a voice recording (videos are voice-only).
 
 ## Proven pipeline for a 3D character clip (scripts/)
 Run each step as `venv/bin/python -I script.py <args>`.
