@@ -1,0 +1,44 @@
+---
+name: bazz-video-studio
+description: The owner's video, editing, 3D and graphic-design studio rules and recipes. Use for any BAZZ video, ebook chapter video, 3D character (Blender/MPFB), animation, render, video edit, thumbnail, still or graphic, and before buying or adding any tool for that work.
+---
+# BAZZ video studio
+
+## The owner's rules (always)
+- **Premium only.** The owner rejects anything that looks cheap ("so ugly": a hand-modelled toy girl, a 2D cut-out puppet, snow-like sparkles, plastic skin, stiff poses). Check frames yourself before anything is sent.
+- **Free only ($0).** Free, open tools and CC0 assets. Say up front if something would cost money (paid AI generators, credits, stock).
+- **Voice only, no music** in the finished videos. Deliver a *silent* master; voice and text are added afterwards.
+- **BAZZ look:** navy (#041a3d, backdrop #020c20) + gold (#e2b06e), cream/marble surfaces, soft studio light, warm gold rim lights.
+- **Vertical 9:16** for chapter videos: 1080x1920, 30 fps, H.264 `yuv420p`, `+faststart`.
+- **Keep agreed timing.** Once voice/text are timed to a clip (e.g. step 2 text at 5.75 s), later upgrades must keep the exact moves and frame timing.
+- **Latest docs first** (CLAUDE.md): read the official docs/changelog of a tool before using it and say what you checked. If a download host is blocked, name the host and ask for it to be allowed.
+- Deliver work-in-progress media on a `tmp-*` branch, never on `main`.
+
+## Tools in the cloud container
+- Blender as a Python module: `python3 -m venv venv && venv/bin/pip install bpy` (5.3 at the time of writing). No GPU: use **Cycles CPU**, 12-16 samples + denoise, `use_persistent_data`.
+- MPFB (MakeHuman for Blender) from extensions.blender.org (2.0.18, 2026-10-10). Install headless with
+  `bpy.ops.extensions.package_install_files(filepath=zip, repo='user_default', enable_on_install=True)` and
+  run with `BLENDER_USER_RESOURCES=<scratch dir>` so nothing lands in the home config.
+  Its asset packs live on `files.makehumancommunity.org` / `files2...` (were **blocked** here; ask for them to be allowed).
+- FFmpeg 6.1 and ImageMagick 6.9 (`convert`) are installed.
+
+## Proven pipeline for a 3D character clip (scripts/)
+Run each step as `venv/bin/python -I script.py <args>`.
+1. `build1.py OUT.blend mpfb.zip`: MPFB human (female, ~21 y), stylising targets, MPFB expression units saved as `x_*` shape keys (smile = `x_mouth-corner-puller`, squint = `x_eye-*-slit`), default rig.
+2. `build2.py IN.blend OUT.blend`: bakes shape keys (keeping `x_*`; new keys must get `value = 0`, and set `active_shape_key_index = 0` before bmesh edits), eyeballs + cornea on the eye bones, skin/lips/blush/nails via a colour attribute, brows/lashes/hair as **curve strands** (guides grown with gravity + BVH collision against body *and* top, 1-2k guides, ~40-50k clumped children, coherent wave phase from root position), hair follows head near the roots and chest further down (Geometry Nodes blend of two bone-parented empties), top/trousers made from the body mesh (cut, boundary-relax, smooth, push out, drape below the bust, folds), solidify placed **before** the armature (no even-offset: it spikes at bent elbows).
+3. `scene.py IN.blend OUTDIR MODE SAMPLES PCT`: studio set, IK arms (lowerarm02 chain 4, twist bones lock x/z, pole empties), wrist Copy Rotation from the IK empty, finger poses, eye Damped Track to a look empty, keyed timeline, props baked to the hand while held, camera + lights. MODE `none` saves `scene.blend`; a frame list renders stills; `anim` renders the clip.
+4. `preview.py`: quick face/half/side/back turnaround of the character.
+`studio_reference.py` is the original navy/gold studio set.
+v1 = shipped clip (tmp/girl3d_silent.mp4). v2 = paused premium upgrade (bigger eyes via eye-region sculpt, rounder face, iris streaks, front hair locks, cloth folds, beauty + hair lights): check close-ups before using it.
+
+## Lessons (avoid repeating these)
+- Hands to face: place the **palm** on the cheek point with fingers toward the temple; fingertip contacts read as fists, centred palms as "covering the mouth".
+- Contact points must follow the head: compute them at rest, then transform by `head_pose @ head_rest.inverted()` for that frame.
+- Looking down at a prop: move the look target only ~15° low and nod the head; full eye rotation hides the iris behind the lid.
+- Hair: send it behind the shoulders (or onto the chest) and keep it off the arm paths; interpolating children between guides on opposite sides of the parting puts strands across the face.
+- Light: start low (AgX, exposure about -0.35); bright pastel scenes look cheap. Use a beauty light by the camera for eye catchlights and warm rims for the hair.
+- Test cheaply: stills at 50% / 12 samples, then a whole-clip pass at 37% / 4 samples, then the final render.
+
+## Delivery
+- Final: 720x1280 render, Lanczos-upscaled with `ffmpeg -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart -an`.
+- Also 2-3 stills (`-q:v 2` JPG) of the key moments.
