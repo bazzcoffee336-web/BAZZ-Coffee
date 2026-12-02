@@ -18,6 +18,13 @@
   (holes behind moved arms), doll/plastic faces.
 - Voice only, no music. Voice: "Joe - Cool Presenter" (ElevenLabs ExKxkRpZWnl4ImIPkTZL, eleven_v4, 1 take).
 
+## PDF chapter videos (owner's rules, 2 Dec 2026)
+- NO character in the chapter videos of every book EXCEPT The 20-Minute Home Workout (fitness keeps its character).
+  The character appears only on the PDF pages. Instead: kinetic letters (word by word, gold key words), animated
+  gold emblems/symbols (step numbers, moon, check, etc.) and moving objects. Engine: SPEC.nochar=true, anim "focus".
+- Chapter 1 videos must NOT say "The full book is at bazzbooks.store" (cut that line; no store line on screen).
+- Builder: scratchpad mg/autospec.py makes a spec from whisper word timings (tmp-mg-face branch tmp/mg/).
+
 ## Daily premium Reel pipeline (proven 2 Dec 2026)
 1. Growth memory (branch growth): lessons -> results (x normal = views / median of last 10) -> hooks -> pick hook.
    Winners so far: bold statement hooks (12.6x) and timely rules (13.7x); vague questions and news flop.
