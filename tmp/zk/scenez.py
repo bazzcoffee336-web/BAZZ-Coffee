@@ -67,7 +67,7 @@ d2 = daytext('DAY 2', (0, 1.45, 1.85)); vis(d2, [(7.7, 14.6)])
 # hallucination shadow figures
 SHAD = mat('shad', '#05060a', 1)
 figs = []
-for i, (x, y) in enumerate([(-.85, .35), (.9, .45), (-.35, 1.3)]):
+for i, (x, y) in enumerate([(-.5, 1.0), (.55, 1.1), (-.05, 1.4)]):
     bpy.ops.mesh.primitive_cylinder_add(radius=.18, depth=1.5, location=(x, y, .75)); c = bpy.context.active_object; c.data.materials.append(SHAD)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.15, location=(x, y, 1.65)); hd = bpy.context.active_object; hd.data.materials.append(SHAD)
     e1 = bpy.data.objects.new('ge', None); sc.collection.objects.link(e1); e1.location = (x, y, 0); c.parent = e1; hd.parent = e1
@@ -190,7 +190,7 @@ cam = bpy.data.cameras.new('c'); cam.lens = 50; cam.sensor_width = 36
 co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
 look = bpy.data.objects.new('look', None); sc.collection.objects.link(look)
 c = co.constraints.new('TRACK_TO'); c.target = look; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
-cam.dof.use_dof = True; cam.dof.focus_object = look; cam.dof.aperture_fstop = 2.8
+cam.dof.use_dof = True; cam.dof.focus_object = look; cam.dof.aperture_fstop = 5.6
 SHOTS = [  # t0, t1, cam from, cam to, look from, look to
     (0.0, 3.1, (.08, -.75, 1.42), (.05, -.55, 1.42), (0, -.04, 1.41), (0, -.04, 1.41)),
     (3.1, 7.7, (-.5, -2.7, 1.15), (.4, -2.5, 1.2), (0, 0, 1.0), (0, 0, 1.05)),
