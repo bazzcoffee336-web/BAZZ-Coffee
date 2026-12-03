@@ -37,3 +37,17 @@ profile is free) and add what changed at the bottom.
 - Price hooks in titles: "for $0.08 a second", "a K-Drama for $2.40".
 - For BAZZ: titles like "How I stopped living paycheck to paycheck", "How to sleep in 10 minutes
   (from the BAZZ sleep book)", "I found a way to …"; never title a post with just the book name.
+
+## How Instagram ranks Reels (3 Dec 2026)
+- Instagram's head Adam Mosseri names 3 signals: watch time, likes per reach, and SENDS per reach
+  (DM shares). Blogs (codedesigns.eu, captureflow.ai, cinuteinfomedia.com) agree sends count most for
+  reaching new people; original content (own graphics/footage) gets more distribution, reposts get cut.
+- So every BAZZ Reel needs: (1) a reason to watch to the end (payoff in the last line, loopable end),
+  (2) a SEND line: "Send this to someone who …" next to the BOOK keyword, (3) only our own visuals.
+- Track per Reel: views, reach, shares (sends), saves, likes → likes/reach and sends/reach in results.md.
+
+## YouTube Shorts (YouTube Help)
+- "Shown in feed" vs "Viewed / swiped away" is the first gate; then average % viewed and likes.
+- Picture moving at frame 0, words at 0.0 s, no intro, loop the ending.
+- yt-dlp from the Higgsfield sandbox gets "Sign in to confirm you're not a bot" since 3 Dec 2026 for
+  downloads (flat playlist listing still works). Study via titles/view counts, or ask the owner for cookies.
