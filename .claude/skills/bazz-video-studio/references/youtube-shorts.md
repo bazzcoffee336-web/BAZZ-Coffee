@@ -24,3 +24,27 @@
   then upscale to 1080x1920 in ffmpeg. EEVEE does not run headless there.
 - Captions: ASS file, Montserrat bold 64, white with yellow current word, MarginV 560, burned in ffmpeg.
 - AI images cost ~818 ElevenLabs credits each (too much); Higgsfield had 6 credits. Owner chose free Blender.
+
+## Study of Zack D Films (3 Dec 2026): 4,269 Shorts, median 14M views; top 10 downloaded and measured
+- Titles: 3–6 words + ONE emoji (🤔 😨 😮 😱 😳). Patterns: "How X Works", "What Is X?", "Why You…", "How Strong Is
+  Your X?", "What To Do If…". Body topics = 71 of the top 300 (stitches 255M, splinters 217M, blood vessels 158M,
+  blown veins 138M, bone grafting 123M, uvula 114M, skin tag 104M, hair strength 98M).
+- Voice starts at 0.00 s with no intro. First line = a situation: "When you get…", "If you get a…",
+  "If you somehow…", "Have you ever wondered…". Often "most people think X. But actually…".
+- 24–39 s, 68–118 words, 2.5–3.0 words/s, calm narrator.
+- Story = a PROCESS chain in steps: "Once… Then… After… And over a few weeks…", ending on the outcome or a
+  surprising scale ("…two to four times over").
+- Visuals: mostly ONE continuous shot (0–4 cuts) with a slow push-in on the body part as the process happens
+  (cut-away skin, x-ray inside, macro). Bright daylight, plain blue-sky gradient background, no dark rooms.
+  Scale comparisons with familiar things (football field, map, Earth, pennies, SUV, whale).
+- Character: plain realistic guy (blue tee, jeans, white sneakers), neutral; often only the arm/leg/face part shows.
+- Captions: small white bold, 2–3 words, lower-middle, no highlight box.
+
+## Our formula from now on (own style, not a copy)
+- Hook question title + emoji; voice line 1 at 0.00 s; 25–30 s; ~75 words; process steps; twist ending.
+- Mostly one continuous camera push on the body part with an inside/cut-away view; daylight + soft sky;
+  2–4 cuts max. This is also FASTER: no full-room set, hide scalp hair in close-ups, fewer lights.
+- Speed plan: keep ~/zb (venv, mpfb.zip, man.blend) in the sandbox and reuse; one runner script renders in
+  14-min chunks back-to-back and then encodes with a fixed length (-t), never `apad` + `-shortest`
+  (it ran forever); 8 samples + adaptive + denoise at 540x960 then lanczos upscale.
+- yt-dlp works in the sandbox with HOME=/home/user and -f "bv*[height<=720]+ba/b" (for study only).
