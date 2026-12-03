@@ -44,3 +44,5 @@
 ## Scheduled tasks
 - Daily Reel trig_01FiQVSNHAnkVyDQwfLDg3cv (18:47 Baghdad), comments trig_01HkbtZ3obDvxoiMZmpLzdFB,
   weekly lessons trig_01AvD7ncaG1o8vxjABGzyN7n (Fri 11:23 Baghdad).
+
+- YouTube channel "Texy" (@texy-b3w) is SEPARATE from BAZZ (owner, 3 Dec 2026): never add BAZZ, the books, the store or any BAZZ promo to Texy videos, titles or descriptions. Texy = interesting stories, facts and funny explainers. Always ask the owner before posting anything on YouTube or Instagram.
