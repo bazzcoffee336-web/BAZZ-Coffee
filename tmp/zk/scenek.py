@@ -4,6 +4,7 @@ import bpy, sys, math, os
 from mathutils import Vector
 A = sys.argv[sys.argv.index('--') + 1:]
 bpy.ops.wm.open_mainfile(filepath=A[0]); OUT = A[1]; MODE = A[2]; SAMPLES = int(A[3]); PCT = int(A[4])
+bpy.ops.file.find_missing_files(directory=os.path.expanduser('~/mh/data'))
 sc = bpy.context.scene; FPS = 24; sc.render.fps = FPS
 END = 25.6; sc.frame_start = 1; sc.frame_end = int(END * FPS)
 def F(t): return int(round(t * FPS)) + 1
@@ -65,10 +66,10 @@ so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotati
 # ---------------------------------------------------------------- cut-away finger joint (at x=20)
 J = Vector((20, 0, 1))
 BONE = mat('bone', '#efe6cf', .45, sss=.15); CART = mat('cart', '#cfe6f2', .25)
-CAPS = mat('caps', '#7fc4ff', .1, alpha=.28); SKIN = mat('skinx', '#f2a98d', .35, alpha=.12)
-BUB = mat('bub', '#ffffff', .05, alpha=.55, emit=.4)
+CAPS = mat('caps', '#3fa2ff', .1, alpha=.5); SKIN = mat('skinx', '#e07f68', .4, alpha=.3, sss=.3)
+BUB = mat('bub', '#ffffff', .05, alpha=.85, emit=1.2)
 for m_ in (CAPS, SKIN, BUB): m_.blend_method = 'BLEND' if hasattr(m_, 'blend_method') else None
-skin = obj('cylinder', 'skin', J, (.42, .42, 1.8), SKIN, rotation=(0, math.radians(90), 0), vertices=64)
+skin = obj('cylinder', 'skin', J, (.42, .42, 1.8), SKIN, rotation=(0, math.radians(90), 0), vertices=64); skin.modifiers.new('s','SUBSURF').levels=2
 ga = bpy.data.objects.new('boneA', None); sc.collection.objects.link(ga); ga.location = J
 gb = bpy.data.objects.new('boneB', None); sc.collection.objects.link(gb); gb.location = J
 a1 = obj('cylinder', 'a_shaft', J + Vector((-.75, 0, 0)), (.13, .13, .62), BONE, rotation=(0, math.radians(90), 0), vertices=48)
@@ -113,7 +114,7 @@ print('HAND', hand)
 H = Vector(hand); HF = H + Vector((.0, -.02, .0))
 SHOTS = [  # t0, t1, cam from, cam to, look from, look to
     (0.0, 3.0, (.25, -2.0, 1.45), HF + Vector((.08, -.55, .06)), (0, 0, 1.35), HF),
-    (3.0, 17.6, J + Vector((-.25, -3.0, .35)), J + Vector((.02, -1.55, .08)), J + Vector((-.05, 0, 0)), J + Vector((.04, 0, 0))),
+    (3.0, 17.6, J + Vector((-.25, -3.0, .35)), J + Vector((.02, -1.25, .06)), J + Vector((-.05, 0, 0)), J + Vector((.04, 0, 0))),
     (17.6, 21.9, J + Vector((.1, -1.35, .3)), J + Vector((.06, -1.05, .2)), J + Vector((.05, 0, .1)), J + Vector((.06, 0, .1))),
     (21.9, END, HF + Vector((-.25, -.75, .25)), HF + Vector((-.1, -.5, .12)), HF + Vector((0, 0, .1)), HF + Vector((0, 0, .08))),
 ]
