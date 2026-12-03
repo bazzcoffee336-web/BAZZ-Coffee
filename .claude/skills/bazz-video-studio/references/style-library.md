@@ -73,6 +73,7 @@ Never copy a channel's characters, sets, names or music. Make our own version.
 (Kallmekris), real gadget/food. If asked, say so and offer the 3D version.
 
 ## Rules for every style
+- 24 fps always (owner rule).
 - Moving picture at frame 0, voice/action at 0.0 s, title = the question or the rule.
 - Loopable end; no "subscribe".
 - No-voice styles travel worldwide (good for the owner's non-English audience too).
