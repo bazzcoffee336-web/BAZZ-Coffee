@@ -74,3 +74,11 @@ YouTube Texy (6 long videos, 7-9 min): best "What did ancient humans do when it 
 3. 20-35 s; payoff before the end; last line loops back to the first.
 4. One saveable line (number/rule) + one send line.
 5. 24 fps, captions 3 words, voice only.
+
+## ALWAYS BETTER THAN THE LAST (owner's rule, 3 Dec 2026 — every YouTube and Instagram video)
+Before making any video:
+1. Open the log (texy-log.md for YouTube, growth/results.md for Instagram) and read the LAST video's scorecard and numbers.
+2. Name ONE concrete upgrade this video will have that the last one didn't (sharper hook, funnier moment, better lighting, smoother camera, new animation, tighter script, better title, better thumbnail). Say it in the message to the owner: "Better than last time: …".
+3. Learn ONE new thing per video: a technique, a hook shape, an animation trick or a fact about the algorithm from a current source (web search, a top channel's latest Shorts listing). Add it as one line under "Learned" in the log.
+After making it, score it 1-10 on hook, story, funny/emotion, visuals, sound, title; the total must beat the last video's total. If it doesn't, improve the weakest part before sending.
+After 3 days, add the real numbers and note what won, so the next video copies the winners.
