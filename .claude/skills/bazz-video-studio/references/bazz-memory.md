@@ -1,5 +1,7 @@
 # BAZZ memory (what Claude learned working with the owner, saved 2 Dec 2026)
 
+**Read references/ig-marketing-lessons.md before planning any Instagram Reel (owner rule, 3 Dec 2026).**
+
 ## The owner
 - Writes simple English. Wants premium, free, fast work, and a link after every change.
 - "First time ask, then do it": approved kinds are in bazz-ebooks branch `growth`, growth/approvals.md
