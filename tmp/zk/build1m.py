@@ -7,7 +7,9 @@ from bl_ext.user_default.mpfb.services.targetservice import TargetService
 from bl_ext.user_default.mpfb.services.locationservice import LocationService
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.extensions.package_install_files(filepath=sys.argv[2], repo='user_default', enable_on_install=True)
-def top_z(o): return max((o.matrix_world @ v.co).z for v in o.data.vertices)
+def top_z(o):
+    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg); m = ev.to_mesh()
+    z = max((o.matrix_world @ v.co).z for v in m.vertices); ev.to_mesh_clear(); return z
 ref = HumanService.create_human(macro_detail_dict={"gender": 0.0, "age": 0.42, "muscle": 0.45, "weight": 0.45, "proportions": 0.8,
          "height": 0.45, "cupsize": 0.45, "firmness": 0.6, "race": {"asian": 0.15, "caucasian": 0.7, "african": 0.15}})
 REFZ = top_z(ref); bpy.data.objects.remove(ref)
