@@ -27,3 +27,13 @@ profile is free) and add what changed at the bottom.
 6. Caption: short hook line, 2–4 "> " benefit bullets, keyword CTA. No long paragraphs.
 7. Free value event (a free chapter, a free live/guide) to collect comments, then sell.
 8. Show the result first, then how (tutorial/breakdown posts get saves).
+
+## YouTube @HiggsfieldAI Shorts (292 Shorts, median 16K views; studied 3 Dec 2026)
+- Top: "How I run ads with ChatGPT" 439K, "Higgsfield Unlimited is Here" 269K, "Insane AI VFX! 🤯" 259K,
+  "I FOUND A WAY TO CREATE VIRAL VIDEOS IN SECONDS" 170K, "How to get the same AI face in every shot" 157K,
+  "POST 100+ VIDEOS ON TOTAL AUTOPILOT" 155K, "Claude built a flying machine from Da Vinci's sketches" 133K.
+- Winners are "How I / How to + a result the viewer wants" (ads, viral videos, autopilot, same face),
+  or a shocking demo + 🤯. Plain feature names ("Introducing Ideogram 4.6") get 1–10K.
+- Price hooks in titles: "for $0.08 a second", "a K-Drama for $2.40".
+- For BAZZ: titles like "How I stopped living paycheck to paycheck", "How to sleep in 10 minutes
+  (from the BAZZ sleep book)", "I found a way to …"; never title a post with just the book name.
