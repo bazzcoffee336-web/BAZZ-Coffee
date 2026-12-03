@@ -67,7 +67,7 @@ d2 = daytext('DAY 2', (0, 1.45, 1.85)); vis(d2, [(7.7, 14.6)])
 # hallucination shadow figures
 SHAD = mat('shad', '#05060a', 1)
 figs = []
-for i, (x, y) in enumerate([(-.75, .85), (.8, .95), (-.3, 1.35)]):
+for i, (x, y) in enumerate([(-.85, .35), (.9, .45), (-.35, 1.3)]):
     bpy.ops.mesh.primitive_cylinder_add(radius=.18, depth=1.5, location=(x, y, .75)); c = bpy.context.active_object; c.data.materials.append(SHAD)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.15, location=(x, y, 1.65)); hd = bpy.context.active_object; hd.data.materials.append(SHAD)
     e1 = bpy.data.objects.new('ge', None); sc.collection.objects.link(e1); e1.location = (x, y, 0); c.parent = e1; hd.parent = e1
@@ -160,7 +160,8 @@ def AL(name, loc, col, size, target=None):
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     t = o.constraints.new('TRACK_TO'); t.target = target or tgt; t.track_axis = 'TRACK_NEGATIVE_Z'; t.up_axis = 'UP_Y'
     return l
-screen = AL('screen', (0, -.7, 1.45), '#9fc2ff', .35)     # laptop/phone glow on the face (night)
+screen = AL('screen', (0, -.7, 1.45), '#dfe8ff', .35)
+key = AL('key', (-.9, -1.1, 1.9), '#ffd2a6', .9)     # laptop/phone glow on the face (night)
 moon = AL('moon', (-2.3, .4, 1.8), '#7f9cff', 1.0)
 lamp = AL('lamp', (-.6, 1.25, 1.05), '#ffb766', .25)
 rim = AL('rim', (.9, 1.3, 2.2), '#c9d6ff', .8)
@@ -169,6 +170,7 @@ def EN(l, spans):
     l.energy = 0; l.keyframe_insert('energy', frame=1)
     for t, e in spans: l.energy = e; l.keyframe_insert('energy', frame=F(t))
 EN(screen, [(0, 18), (3.1, 6), (7.7, 14), (14.6, 9), (18.1, 0)])
+EN(key, [(0, 35), (3.1, 45), (7.7, 35), (14.6, 18), (18.1, 0)])
 EN(moon, [(0, 60), (3.1, 70), (14.6, 40), (18.1, 0)])
 EN(lamp, [(0, 12), (3.1, 25), (7.7, 18), (14.6, 4), (18.1, 0)])
 EN(rim, [(0, 45), (3.1, 50), (14.6, 30), (18.1, 20)])
@@ -179,7 +181,7 @@ skyc.default_value = (*lin('#1b2e5a'), 1); skyc.keyframe_insert('default_value',
 skyc.default_value = (*lin('#ffe2b0'), 1); skyc.keyframe_insert('default_value', frame=F(18.1))
 le = LAMPM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 le.default_value = 2; le.keyframe_insert('default_value', frame=1); le.default_value = 0; le.keyframe_insert('default_value', frame=F(18.1))
-for idb in (screen, moon, lamp, rim, morn, SKY.node_tree, LAMPM.node_tree): const_all(idb)
+for idb in (key, screen, moon, lamp, rim, morn, SKY.node_tree, LAMPM.node_tree): const_all(idb)
 w = bpy.data.worlds.new('w'); sc.world = w; w.node_tree.nodes['Background'].inputs[0].default_value = (*lin('#0a0f1c'), 1)
 w.node_tree.nodes['Background'].inputs[1].default_value = .3
 
@@ -219,6 +221,9 @@ for fc in fcl:
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
+sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .05; sc.render.use_persistent_data = True
+import os
+if os.environ.get('ENG'): sc.render.engine = os.environ['ENG']
 sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 16
 sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = PCT
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
