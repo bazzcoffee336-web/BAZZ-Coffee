@@ -51,3 +51,26 @@ profile is free) and add what changed at the bottom.
 - Picture moving at frame 0, words at 0.0 s, no intro, loop the ending.
 - yt-dlp from the Higgsfield sandbox gets "Sign in to confirm you're not a bot" since 3 Dec 2026 for
   downloads (flat playlist listing still works). Study via titles/view counts, or ask the owner for cookies.
+
+## Our own numbers (studied 3 Dec 2026) — trust these over any guru
+
+Instagram @bazzbooks0, last 15 Reels (views):
+- WON: "Black Friday is tomorrow… 48-hour rule" 130 · "Your hair breaks most when it's wet" 120 · "Applied everywhere and heard nothing?" 68 · "Waking at night is normal. Checking the clock isn't." 46.
+- LOST (0-4): generic "?" hooks ("AI gives you boring answers?", "New skincare made your face red?"), announcements ("All 7 BAZZ books got an upgrade"), list posts ("7 tiny habits").
+- Rule: open with a SURPRISING STATEMENT (myth-flip: "X is normal. Y isn't.") or a DEADLINE. A plain question hook = dead. Never post announcements as Reels.
+- Saves and sends are still 0 everywhere: add one line worth saving (a number or rule) and "Send this to someone who…".
+
+YouTube Texy (6 long videos, 7-9 min): best "What did ancient humans do when it rained all day?" 129 views; others 11-46.
+- Cosy everyday-life curiosity ("when it rained", "when they got sick") beats abstract ("the stars").
+- Long videos with no subscribers get few views: post Shorts (one curious fact, 20-35 s) to feed the channel.
+
+## How the feeds rank (checked 3 Dec 2026)
+- YouTube Shorts: #1 signal is "viewed vs swiped away" (aim 70-75%+), then average % viewed. The first frame must already show the hook visually.
+- Instagram (Mosseri): watch time, likes per reach, sends per reach. Distribution widens if most viewers pass 3 s.
+
+## Video checklist (every video)
+1. Frame 0: motion + the hook text on screen, no logo intro.
+2. Hook = statement that flips a belief, or a deadline/number. No bare questions.
+3. 20-35 s; payoff before the end; last line loops back to the first.
+4. One saveable line (number/rule) + one send line.
+5. 24 fps, captions 3 words, voice only.
