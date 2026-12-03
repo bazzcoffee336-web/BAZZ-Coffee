@@ -1,0 +1,79 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Montserrat,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,4,3,2,60,60,560,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.24,C,,0,0,0,,{\c&H3FD2FF&}What{\c&HFFFFFF&} happens if
+Dialogue: 0,0:00:00.24,0:00:00.56,C,,0,0,0,,What {\c&H3FD2FF&}happens{\c&HFFFFFF&} if
+Dialogue: 0,0:00:00.56,0:00:00.72,C,,0,0,0,,What happens {\c&H3FD2FF&}if{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.72,0:00:00.88,C,,0,0,0,,{\c&H3FD2FF&}you{\c&HFFFFFF&} stay awake
+Dialogue: 0,0:00:00.88,0:00:01.04,C,,0,0,0,,you {\c&H3FD2FF&}stay{\c&HFFFFFF&} awake
+Dialogue: 0,0:00:01.04,0:00:01.36,C,,0,0,0,,you stay {\c&H3FD2FF&}awake{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.36,0:00:01.60,C,,0,0,0,,{\c&H3FD2FF&}for{\c&HFFFFFF&} three days
+Dialogue: 0,0:00:01.60,0:00:01.92,C,,0,0,0,,for {\c&H3FD2FF&}three{\c&HFFFFFF&} days
+Dialogue: 0,0:00:01.92,0:00:02.24,C,,0,0,0,,for three {\c&H3FD2FF&}days{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.24,0:00:03.12,C,,0,0,0,,{\c&H3FD2FF&}straight?{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.12,0:00:03.44,C,,0,0,0,,{\c&H3FD2FF&}After{\c&HFFFFFF&} twenty-four hours,
+Dialogue: 0,0:00:03.44,0:00:04.08,C,,0,0,0,,After {\c&H3FD2FF&}twenty-four{\c&HFFFFFF&} hours,
+Dialogue: 0,0:00:04.08,0:00:04.48,C,,0,0,0,,After twenty-four {\c&H3FD2FF&}hours,{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.48,0:00:04.68,C,,0,0,0,,{\c&H3FD2FF&}your{\c&HFFFFFF&} brain works
+Dialogue: 0,0:00:04.68,0:00:04.88,C,,0,0,0,,your {\c&H3FD2FF&}brain{\c&HFFFFFF&} works
+Dialogue: 0,0:00:04.88,0:00:05.12,C,,0,0,0,,your brain {\c&H3FD2FF&}works{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.12,0:00:05.52,C,,0,0,0,,{\c&H3FD2FF&}about{\c&HFFFFFF&} as well
+Dialogue: 0,0:00:05.52,0:00:05.68,C,,0,0,0,,about {\c&H3FD2FF&}as{\c&HFFFFFF&} well
+Dialogue: 0,0:00:05.68,0:00:05.84,C,,0,0,0,,about as {\c&H3FD2FF&}well{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.84,0:00:06.04,C,,0,0,0,,{\c&H3FD2FF&}as{\c&HFFFFFF&} someone who's
+Dialogue: 0,0:00:06.04,0:00:06.24,C,,0,0,0,,as {\c&H3FD2FF&}someone{\c&HFFFFFF&} who's
+Dialogue: 0,0:00:06.24,0:00:06.48,C,,0,0,0,,as someone {\c&H3FD2FF&}who's{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.48,0:00:06.88,C,,0,0,0,,{\c&H3FD2FF&}legally{\c&HFFFFFF&} drunk.
+Dialogue: 0,0:00:06.88,0:00:07.76,C,,0,0,0,,legally {\c&H3FD2FF&}drunk.{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.76,0:00:07.96,C,,0,0,0,,{\c&H3FD2FF&}By{\c&HFFFFFF&} day two,
+Dialogue: 0,0:00:07.96,0:00:08.16,C,,0,0,0,,By {\c&H3FD2FF&}day{\c&HFFFFFF&} two,
+Dialogue: 0,0:00:08.16,0:00:08.72,C,,0,0,0,,By day {\c&H3FD2FF&}two,{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.72,0:00:08.92,C,,0,0,0,,{\c&H3FD2FF&}it{\c&HFFFFFF&} starts stealing
+Dialogue: 0,0:00:08.92,0:00:09.12,C,,0,0,0,,it {\c&H3FD2FF&}starts{\c&HFFFFFF&} stealing
+Dialogue: 0,0:00:09.12,0:00:09.52,C,,0,0,0,,it starts {\c&H3FD2FF&}stealing{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.52,0:00:09.92,C,,0,0,0,,{\c&H3FD2FF&}tiny{\c&HFFFFFF&} naps called
+Dialogue: 0,0:00:09.92,0:00:10.36,C,,0,0,0,,tiny {\c&H3FD2FF&}naps{\c&HFFFFFF&} called
+Dialogue: 0,0:00:10.36,0:00:10.56,C,,0,0,0,,tiny naps {\c&H3FD2FF&}called{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.56,0:00:11.68,C,,0,0,0,,{\c&H3FD2FF&}microsleeps...{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.68,0:00:11.80,C,,0,0,0,,{\c&H3FD2FF&}a{\c&HFFFFFF&} few seconds
+Dialogue: 0,0:00:11.80,0:00:11.92,C,,0,0,0,,a {\c&H3FD2FF&}few{\c&HFFFFFF&} seconds
+Dialogue: 0,0:00:11.92,0:00:12.28,C,,0,0,0,,a few {\c&H3FD2FF&}seconds{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.28,0:00:12.40,C,,0,0,0,,{\c&H3FD2FF&}at{\c&HFFFFFF&} a time,
+Dialogue: 0,0:00:12.40,0:00:12.64,C,,0,0,0,,at {\c&H3FD2FF&}a{\c&HFFFFFF&} time,
+Dialogue: 0,0:00:12.64,0:00:13.16,C,,0,0,0,,at a {\c&H3FD2FF&}time,{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.16,0:00:13.36,C,,0,0,0,,{\c&H3FD2FF&}even{\c&HFFFFFF&} with your
+Dialogue: 0,0:00:13.36,0:00:13.48,C,,0,0,0,,even {\c&H3FD2FF&}with{\c&HFFFFFF&} your
+Dialogue: 0,0:00:13.48,0:00:13.60,C,,0,0,0,,even with {\c&H3FD2FF&}your{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.60,0:00:13.84,C,,0,0,0,,{\c&H3FD2FF&}eyes{\c&HFFFFFF&} open.
+Dialogue: 0,0:00:13.84,0:00:14.60,C,,0,0,0,,eyes {\c&H3FD2FF&}open.{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.60,0:00:14.72,C,,0,0,0,,{\c&H3FD2FF&}And{\c&HFFFFFF&} by day
+Dialogue: 0,0:00:14.72,0:00:14.92,C,,0,0,0,,And {\c&H3FD2FF&}by{\c&HFFFFFF&} day
+Dialogue: 0,0:00:14.92,0:00:15.12,C,,0,0,0,,And by {\c&H3FD2FF&}day{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.12,0:00:15.76,C,,0,0,0,,{\c&H3FD2FF&}three,{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.76,0:00:15.92,C,,0,0,0,,{\c&H3FD2FF&}you{\c&HFFFFFF&} can start
+Dialogue: 0,0:00:15.92,0:00:16.12,C,,0,0,0,,you {\c&H3FD2FF&}can{\c&HFFFFFF&} start
+Dialogue: 0,0:00:16.12,0:00:16.32,C,,0,0,0,,you can {\c&H3FD2FF&}start{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.32,0:00:16.64,C,,0,0,0,,{\c&H3FD2FF&}seeing{\c&HFFFFFF&} things that
+Dialogue: 0,0:00:16.64,0:00:16.96,C,,0,0,0,,seeing {\c&H3FD2FF&}things{\c&HFFFFFF&} that
+Dialogue: 0,0:00:16.96,0:00:17.12,C,,0,0,0,,seeing things {\c&H3FD2FF&}that{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.12,0:00:17.52,C,,0,0,0,,{\c&H3FD2FF&}aren't{\c&HFFFFFF&} there.
+Dialogue: 0,0:00:17.52,0:00:18.12,C,,0,0,0,,aren't {\c&H3FD2FF&}there.{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.12,0:00:18.24,C,,0,0,0,,{\c&H3FD2FF&}The{\c&HFFFFFF&} good news?
+Dialogue: 0,0:00:18.24,0:00:18.40,C,,0,0,0,,The {\c&H3FD2FF&}good{\c&HFFFFFF&} news?
+Dialogue: 0,0:00:18.40,0:00:19.08,C,,0,0,0,,The good {\c&H3FD2FF&}news?{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.08,0:00:19.20,C,,0,0,0,,{\c&H3FD2FF&}A{\c&HFFFFFF&} few nights
+Dialogue: 0,0:00:19.20,0:00:19.36,C,,0,0,0,,A {\c&H3FD2FF&}few{\c&HFFFFFF&} nights
+Dialogue: 0,0:00:19.36,0:00:19.60,C,,0,0,0,,A few {\c&H3FD2FF&}nights{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.60,0:00:19.76,C,,0,0,0,,{\c&H3FD2FF&}of{\c&HFFFFFF&} real sleep
+Dialogue: 0,0:00:19.76,0:00:20.00,C,,0,0,0,,of {\c&H3FD2FF&}real{\c&HFFFFFF&} sleep
+Dialogue: 0,0:00:20.00,0:00:20.40,C,,0,0,0,,of real {\c&H3FD2FF&}sleep{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.40,0:00:20.84,C,,0,0,0,,{\c&H3FD2FF&}fixes{\c&HFFFFFF&} most of
+Dialogue: 0,0:00:20.84,0:00:21.00,C,,0,0,0,,fixes {\c&H3FD2FF&}most{\c&HFFFFFF&} of
+Dialogue: 0,0:00:21.00,0:00:21.12,C,,0,0,0,,fixes most {\c&H3FD2FF&}of{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.12,0:00:21.94,C,,0,0,0,,{\c&H3FD2FF&}it.{\c&HFFFFFF&}
