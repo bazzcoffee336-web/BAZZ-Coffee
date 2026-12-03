@@ -87,8 +87,8 @@ for v in me.vertices:
     col.data[v.index].color = (lw, bl, nw, sw)
 
 skin, b, nt = principled('skin')
-b.inputs['Base Color'].default_value = (*lin('#d39a7c'), 1)
-b.inputs['Roughness'].default_value = .48
+b.inputs['Base Color'].default_value = (*lin('#c48a6a'), 1)
+b.inputs['Roughness'].default_value = .52
 b.inputs['Subsurface Weight'].default_value = .35
 b.inputs['Subsurface Radius'].default_value = (1.0, .42, .24)
 b.inputs['Subsurface Scale'].default_value = .006
@@ -97,12 +97,12 @@ b.inputs['Coat Weight'].default_value = .05
 at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'skinmask'
 sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(at.outputs['Color'], sp.inputs[0])
 mx1 = nt.nodes.new('ShaderNodeMix'); mx1.data_type = 'RGBA'
-mx1.inputs['A'].default_value = (*lin('#d9a283'), 1); mx1.inputs['B'].default_value = (*lin('#c98272'), 1)
+mx1.inputs['A'].default_value = (*lin('#c98f6e'), 1); mx1.inputs['B'].default_value = (*lin('#c08068'), 1)
 nt.links.new(sp.outputs['Green'], mx1.inputs['Factor'])
 fb = nt.nodes.new('ShaderNodeMath'); fb.operation = 'MULTIPLY'; fb.inputs[1].default_value = .55
 nt.links.new(sp.outputs['Green'], fb.inputs[0]); nt.links.new(fb.outputs[0], mx1.inputs['Factor'])
 mx2 = nt.nodes.new('ShaderNodeMix'); mx2.data_type = 'RGBA'
-nt.links.new(mx1.outputs['Result'], mx2.inputs['A']); mx2.inputs['B'].default_value = (*lin('#b9786c'), 1)
+nt.links.new(mx1.outputs['Result'], mx2.inputs['A']); mx2.inputs['B'].default_value = (*lin('#a8705f'), 1)
 nt.links.new(sp.outputs['Red'], mx2.inputs['Factor'])
 mx3 = nt.nodes.new('ShaderNodeMix'); mx3.data_type = 'RGBA'
 nt.links.new(mx2.outputs['Result'], mx3.inputs['A']); mx3.inputs['B'].default_value = (*lin('#e3c3b5'), 1)
@@ -114,6 +114,14 @@ nt.links.new(mx4.outputs['Result'], b.inputs['Base Color'])
 # lips a bit glossier
 rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = .48; rr.inputs['To Max'].default_value = .42
 nt.links.new(sp.outputs['Red'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], b.inputs['Roughness'])
+_n = nt.nodes.new('ShaderNodeTexNoise'); _n.inputs['Scale'].default_value = 900; _n.inputs['Detail'].default_value = 6
+_v = nt.nodes.new('ShaderNodeTexVoronoi'); _v.inputs['Scale'].default_value = 1400
+_m = nt.nodes.new('ShaderNodeMath'); _m.operation = 'ADD'; nt.links.new(_n.outputs['Fac'], _m.inputs[0]); nt.links.new(_v.outputs['Distance'], _m.inputs[1])
+_b = nt.nodes.new('ShaderNodeBump'); _b.inputs['Strength'].default_value = .18; _b.inputs['Distance'].default_value = .0003
+nt.links.new(_m.outputs[0], _b.inputs['Height']); nt.links.new(_b.outputs['Normal'], b.inputs['Normal'])
+_c = nt.nodes.new('ShaderNodeTexNoise'); _c.inputs['Scale'].default_value = 60
+_cm = nt.nodes.new('ShaderNodeMix'); _cm.data_type = 'RGBA'; _cm.inputs['Factor'].default_value = .12
+nt.links.new(mx4.outputs['Result'], _cm.inputs['A']); nt.links.new(_c.outputs['Color'], _cm.inputs['B']); nt.links.new(_cm.outputs['Result'], b.inputs['Base Color'])
 me.materials.clear(); me.materials.append(skin)
 for p in me.polygons: p.use_smooth = True
 sd = h.modifiers.new('subd', 'SUBSURF'); sd.levels = 1; sd.render_levels = 2
@@ -214,7 +222,7 @@ def surf_normal(p):
 brows = []
 for sx in (1, -1):
     c, r = eyes['l' if sx > 0 else 'r']
-    for k in range(260):
+    for k in range(420):
         t = random.random()                              # 0 inner -> 1 outer
         x = sx * (0.010 + t * 0.044)
         z = c.z + r * 1.55 + 0.010 * math.sin(t * math.pi * .9) - 0.004 * t ** 2 + random.uniform(-1, 1) * (.0024 * (1 - t) ** 1.3 + .0006)
@@ -254,9 +262,9 @@ for side, sx in (('l', 1), ('r', -1)):
         fwd = Vector((0, -1, 0))
         tt = abs(base.x - c.x) / (r * 1.1)
         if abs(base.x - c.x) > r * .85: continue
-        for j in range(4):
+        for j in range(2):
             jitter = Vector((random.uniform(-.0004, .0004), 0, random.uniform(-.0002, .0002)))
-            L = (.0045 + random.uniform(0, .0015)) * (1.15 - .45 * tt ** 2)
+            L = (.0028 + random.uniform(0, .0008)) * (1.15 - .45 * tt ** 2)
             pts = []
             for i in range(5):
                 s = i / 4
@@ -341,8 +349,8 @@ def keep_top(co):
         if abs(co.x) > 0.13 and co.z < 0.95 and not is_arm(co): return False   # hands etc
         t, _ = arm_t(co)
         if is_arm(co): return t < 0.30
-        return co.z < 1.18
-    neck = 1.19 - 0.03 * math.exp(-(co.x / 0.075) ** 2) * (1 if co.y < -0.01 else .35)
+        return co.z < 1.235
+    neck = 1.225 - 0.035 * math.exp(-(co.x / 0.075) ** 2) * (1 if co.y < -0.01 else .35)
     return co.z < neck
 def push_top(co):
     base = 0.006
@@ -448,7 +456,7 @@ for ob in (h, top):
 bvh = BVHTree.FromPolygons(_V, _F)
 HEAD_C = Vector((0, -0.03, 1.43))
 NSEG = 5
-SEG = 0.0125
+SEG = 0.008
 def grow(p, n, cap):
     part_side = 1 if p.x >= PART_X else -1
     side = Vector((part_side, 0, 0))
