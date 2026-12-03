@@ -48,3 +48,26 @@
   14-min chunks back-to-back and then encodes with a fixed length (-t), never `apad` + `-shortest`
   (it ran forever); 8 samples + adaptive + denoise at 540x960 then lanczos upscale.
 - yt-dlp works in the sandbox with HOME=/home/user and -f "bv*[height<=720]+ba/b" (for study only).
+
+## Deeper study (3 Dec 2026): 45 more Shorts (top 11–40 + 15 newest), transcripts of 22
+- Newest uploads median 3.5M views (old hits 80–255M): the format still works, topics broadened
+  (psychology "Why Half-Done Tasks Stay In Your Mind", economics, fiction stories, history).
+- Openers, all spoken at 0.0 s: "If you [do/get/lose] X…" (most common), "When a…", "Have you ever wondered…",
+  "You're about to…", "You know the X?", or a story drop-in ("As she was dying, she told her nephew…").
+- Endings: the payoff explains the WHY in one plain line, or a loop back to the start
+  ("the more your ears itch, the more you use them"). No call to action, no "subscribe".
+- Speed 2.3–3.3 words/s (calm). 66–179 words. Second person "you" in almost every body Short.
+- Algorithm (YouTube Help): "Shown in feed" vs "How many chose to view" (viewed vs swiped away) is the gate;
+  average % viewed matters. So: picture moving at frame 0, voice at 0.0 s, loopable ending.
+
+## PRO character (big upgrade, 3 Dec 2026) — scripts/yt/buildpro.py
+- MakeHuman CC0 asset packs (free, commercial OK): makehuman_system_assets, skins01, skins02, shirts01,
+  pants01, shoes01, hair01 from files.makehumancommunity.org/asset_packs/<pack>/<pack>_cc0.zip (~660 MB,
+  unzip to ~/mh/data in the sandbox).
+- buildpro.py OUT.blend mpfb.zip ~/mh/data young_caucasian_male male_casualsuit01 short02 shoes01 [preview]
+  → photo-texture skin (ENHANCED_SSS), high-poly eyes, eyebrow010, eyelashes02, teeth, short02 hair,
+  shirt + jeans, shoes, default rig. Builds in ~80 s on XL. Looks close to the Zack D level.
+- Other choices: skins young_caucasian_male2 / young_asian_male / young_african_male / middleage_*;
+  clothes male_casualsuit01–06, elvs_crude_t-shirt_male, namuhekam_male_polo_shirt, toigo_basic_tucked_t-shirt;
+  hair short01–04, male hair in hair01 pack.
+- Use this instead of build1m/build2m from now on.
