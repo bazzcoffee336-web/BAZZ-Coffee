@@ -87,7 +87,7 @@ for v in me.vertices:
     col.data[v.index].color = (lw, bl, nw, sw)
 
 skin, b, nt = principled('skin')
-b.inputs['Base Color'].default_value = (*lin('#c48a6a'), 1)
+b.inputs['Base Color'].default_value = (*lin('#b97a5a'), 1)
 b.inputs['Roughness'].default_value = .52
 b.inputs['Subsurface Weight'].default_value = .35
 b.inputs['Subsurface Radius'].default_value = (1.0, .42, .24)
@@ -97,7 +97,7 @@ b.inputs['Coat Weight'].default_value = .05
 at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'skinmask'
 sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(at.outputs['Color'], sp.inputs[0])
 mx1 = nt.nodes.new('ShaderNodeMix'); mx1.data_type = 'RGBA'
-mx1.inputs['A'].default_value = (*lin('#c98f6e'), 1); mx1.inputs['B'].default_value = (*lin('#c08068'), 1)
+mx1.inputs['A'].default_value = (*lin('#c08262'), 1); mx1.inputs['B'].default_value = (*lin('#c08068'), 1)
 nt.links.new(sp.outputs['Green'], mx1.inputs['Factor'])
 fb = nt.nodes.new('ShaderNodeMath'); fb.operation = 'MULTIPLY'; fb.inputs[1].default_value = .55
 nt.links.new(sp.outputs['Green'], fb.inputs[0]); nt.links.new(fb.outputs[0], mx1.inputs['Factor'])

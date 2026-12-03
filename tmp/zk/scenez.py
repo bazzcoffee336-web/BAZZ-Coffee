@@ -48,13 +48,13 @@ LAMPM = mat('lampm', '#ffcf8a', .6, emit=0); lampshade.data.materials.append(LAM
 # wall clock: emissive digital panel with text
 CLK = mat('clk', '#ff3b30', .4, emit=6)
 box('clockbox', (.15, 1.53, 2.05), (.62, .05, .24), mat('clkb', '#111111', .3))
-bpy.ops.object.text_add(location=(.15, 1.50, 1.99), rotation=(math.radians(90), 0, math.radians(180)))
+bpy.ops.object.text_add(location=(.15, 1.50, 1.99), rotation=(math.radians(90), 0, 0))
 clk = bpy.context.active_object; clk.data.body = '3:00 AM'; clk.data.align_x = 'CENTER'; clk.data.size = .15
 clk.data.materials.append(CLK)
 # big "day" counter text (changes per shot) floating behind the man
 DAYM = mat('daym', '#ffd23f', .4, emit=4)
 def daytext(txt, loc, size=.32):
-    bpy.ops.object.text_add(location=loc, rotation=(math.radians(90), 0, math.radians(180)))
+    bpy.ops.object.text_add(location=loc, rotation=(math.radians(90), 0, 0))
     o = bpy.context.active_object; o.data.body = txt; o.data.align_x = 'CENTER'; o.data.size = size; o.data.extrude = .015
     o.data.materials.append(DAYM); return o
 def vis(o, spans):  # spans: list of (t0,t1) visible
@@ -67,7 +67,7 @@ d2 = daytext('DAY 2', (0, 1.45, 1.85)); vis(d2, [(7.7, 14.6)])
 # hallucination shadow figures
 SHAD = mat('shad', '#05060a', 1)
 figs = []
-for i, (x, y) in enumerate([(-1.7, 1.0), (1.9, 1.1), (-1.2, -1.4)]):
+for i, (x, y) in enumerate([(-.75, .85), (.8, .95), (-.3, 1.35)]):
     bpy.ops.mesh.primitive_cylinder_add(radius=.18, depth=1.5, location=(x, y, .75)); c = bpy.context.active_object; c.data.materials.append(SHAD)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.15, location=(x, y, 1.65)); hd = bpy.context.active_object; hd.data.materials.append(SHAD)
     e1 = bpy.data.objects.new('ge', None); sc.collection.objects.link(e1); e1.location = (x, y, 0); c.parent = e1; hd.parent = e1
@@ -84,9 +84,15 @@ def R(bn, f, x=0, y=0, z=0):
 def SK(n, f, v):
     k = kb.get('x_' + n)
     if k: k.value = v; k.keyframe_insert('value', frame=f)
+from mathutils import Matrix
 def arms_down(f):
     for s, sx in (('L', 1), ('R', -1)):
-        R(f'upperarm01.{s}', f, 0, 0, sx * 62); R(f'lowerarm01.{s}', f, 12, 0, 0)
+        bn = f'upperarm01.{s}'; bone = rig.data.bones[bn]; p = pb[bn]; p.rotation_mode = 'QUATERNION'
+        restW = rig.matrix_world.to_3x3() @ bone.matrix_local.to_3x3()
+        cur = (restW @ Vector((0, 1, 0))).normalized()
+        tgt = Vector((sx * .18, -.06, -1)).normalized()
+        rw = cur.rotation_difference(tgt).to_matrix()
+        p.rotation_quaternion = (restW.inverted() @ rw @ restW).to_quaternion(); p.keyframe_insert('rotation_quaternion', frame=f)
 def eyes(f, closed):
     for s in ('left', 'right'):
         SK(f'eye-{s}-closure', f, closed); SK(f'eye-{s}-slit', f, min(1, closed * 1.6))
@@ -188,7 +194,7 @@ SHOTS = [  # t0, t1, cam from, cam to, look from, look to
     (3.1, 7.7, (-.5, -2.7, 1.15), (.4, -2.5, 1.2), (0, 0, 1.0), (0, 0, 1.05)),
     (7.7, 14.6, (.35, -.95, 1.45), (.15, -.7, 1.43), (0, -.03, 1.38), (0, -.03, 1.36)),
     (14.6, 18.1, (1.0, -2.2, 1.6), (-.3, -2.4, 1.45), (0, .2, 1.25), (0, .2, 1.3)),
-    (18.1, 22.2, (1.35, -1.2, 1.55), (1.35, -.85, 1.4), (1.35, .4, .8), (1.35, .55, .8)),
+    (18.1, 22.2, (.55, .55, 1.75), (.75, .75, 1.55), (1.35, 1.25, .8), (1.35, 1.3, .82)),
 ]
 for t0, t1, a, b, la, lb in SHOTS:
     for f, p, q in ((F(t0), a, la), (F(t1) - 1, b, lb)):
