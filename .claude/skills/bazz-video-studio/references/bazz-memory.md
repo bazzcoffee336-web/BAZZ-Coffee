@@ -46,3 +46,5 @@
   weekly lessons trig_01AvD7ncaG1o8vxjABGzyN7n (Fri 11:23 Baghdad).
 
 - YouTube channel "Texy" (@texy-b3w) is SEPARATE from BAZZ (owner, 3 Dec 2026): never add BAZZ, the books, the store or any BAZZ promo to Texy videos, titles or descriptions. Texy = interesting stories, facts and funny explainers. Always ask the owner before posting anything on YouTube or Instagram.
+
+- BOOK VIDEOS HAVE NO CHARACTER (owner, 3 Dec 2026): every BAZZ book (PDF) Reel/video/pin is made without a character, using animated objects, icons, numbers, the book cover and pages, and kinetic text. ONLY the "20-Minute Home Workout" (fitness) book keeps its character. Still premium every time.
