@@ -1,5 +1,8 @@
 # YouTube Shorts channel (owner's own channel, separate from BAZZ website/Instagram) — learned 3 Dec 2026
 
+**RULE (owner, 3 Dec 2026): every YouTube and Instagram video is 24 fps** (Blender scene.render.fps=24,
+ffmpeg -framerate 24 / -r 24, render.js 24 not 30). Also 20% fewer frames than 30 fps = faster renders.
+
 ## Niche and format
 - Niche: body facts, "What happens if…", English, ~20 s, one weird question per Short.
 - Reference the owner gave: Zack D Films Shorts (X142JmrgOxQ, zmQ88EdHdQw, K3o3BdtXHVA, dQ2HrVoX7JQ). Their look:
