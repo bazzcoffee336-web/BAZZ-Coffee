@@ -107,3 +107,17 @@ Before making any video:
 3. Learn ONE new thing per video: a technique, a hook shape, an animation trick or a fact about the algorithm from a current source (web search, a top channel's latest Shorts listing). Add it as one line under "Learned" in the log.
 After making it, score it 1-10 on hook, story, funny/emotion, visuals, sound, title; the total must beat the last video's total. If it doesn't, improve the weakest part before sending.
 After 3 days, add the real numbers and note what won, so the next video copies the winners.
+
+## Five "DIRECTOR" Reels by @t1mline (studied 4 Dec 2026)
+
+35.7k plays, 1,609 likes, 2,010 comments: more comments than likes, from the comment-keyword DM.
+
+- **Format:** landscape 16:9 (1276x718, 30 fps), 22 to 67 s. A new scene every 1 to 2 s.
+- **Hook:** a big question over a beautiful wide shot (grass and sky, desert, forest): "What if…", "This video went VIRAL", "Imagine…".
+- **Story:** problem (friends ask "what's the prompt?" → "Wrong question"), reveal ("There is no magic prompt"), the twist ("Same AI, different DIRECTOR"), proof (the tool working on screen), then the ask.
+- **Words on screen:** 1 to 3 words at a time, big bold white type with one red accent word. They are placed IN the scene (on a corkboard note, on paper, on a wall), not in a plain caption bar.
+- **Visual mix:** realistic 3D desk scenes (warm lamp, laptop, plant), toy-like voxel 3D, clean app and phone UI mockups, a corkboard with pinned paper notes and a red circled stamp ("DIRECTOR.", "NO WAY."), fast whip-pans and motion blur between scenes.
+- **Ending (every video):** a phone mockup on white showing the Instagram comments: someone types the keyword and the creator replies "I'll send it to you", then a DM notification "sent you a file SKILL.md". Last lines: "Want it?", "No studio. No team. Just one skill. It's yours."
+- **Caption:** keyword ask first ("Comment DIRECTOR and I'll DM you…"), short lines, an arrow list of what you get, "Make sure you follow, the automation checks it", "Save this".
+
+**For BAZZ:** open on a big "What if…" question over a beautiful shot; tell it as problem, reveal, twist; put the words on objects in the scene; show a phone at the end where someone comments "SIX" and gets "Chapter 1.pdf" in DMs; use the same caption shape.
