@@ -68,6 +68,21 @@ YouTube Texy (6 long videos, 7-9 min): best "What did ancient humans do when it 
 - YouTube Shorts: #1 signal is "viewed vs swiped away" (aim 70-75%+), then average % viewed. The first frame must already show the hook visually.
 - Instagram (Mosseri): watch time, likes per reach, sends per reach. Distribution widens if most viewers pass 3 s.
 
+## Owner's 5 reference Shorts (studied 4 Dec 2026)
+1. "Steal these 5 visual hooks" (creator tips): quick appearance, fast cuts, walk-in, transition hook, match cut. Motion in the first second, before any words.
+2. Nike x Formula 1 "There's more fast out there": no voice; pure fast picture, sound and a 4-word line at the end. The product is the hero; the brand line closes.
+3. Nike LeBron 24 shoe: the person who uses it explains why each part matters (light, cushion, durable), each feature tied to a benefit ("keeps me fast"). Ends on a big identity line ("How far can you go?").
+4. 57-years-in-the-making product tease: a short, funny over-the-top tasting description of a familiar thing, said like a luxury product. Under 15 s, ends on a punch ("And the finish? Whew").
+5. Gucci perfume: slow, rich close-ups and sensory words (taste, warmth, velvety) that make you FEEL the product.
+
+Rules we take for BAZZ Reels:
+- Frame 0 moves: use one of the 5 visual hooks (quick appear, fast cut, walk-in, transition, match cut).
+- Sell the feeling, then the feature: every feature gets a "so you can…" benefit.
+- Short and punchy wins: 7-15 s for product teasers; one strong closing line, not a list.
+- Make the book the hero like a luxury product: slow close-ups of the pages and cover, sensory words.
+- Humour works: an over-the-top premium voice for an everyday thing.
+- End on an identity line ("Who do you want to be in 30 days?") plus one clear ask.
+
 ## Video checklist (every video)
 1. Frame 0: motion + the hook text on screen, no logo intro.
 2. Hook = statement that flips a belief, or a deadline/number. No bare questions.
