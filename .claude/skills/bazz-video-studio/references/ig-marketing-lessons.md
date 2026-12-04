@@ -68,6 +68,16 @@ YouTube Texy (6 long videos, 7-9 min): best "What did ancient humans do when it 
 - YouTube Shorts: #1 signal is "viewed vs swiped away" (aim 70-75%+), then average % viewed. The first frame must already show the hook visually.
 - Instagram (Mosseri): watch time, likes per reach, sends per reach. Distribution widens if most viewers pass 3 s.
 
+## THE STYLE THE OWNER WANTS (owner's vault video, 4 Dec 2026). Use this over flat page slideshows.
+The owner rejected a flat slideshow of book pages + cover. The reference: a 17 s cinematic 3D vault.
+- Real 3D world, dark with gold, moody light, slow camera moves; NO screenshots of pages.
+- A mystery from frame 0: a red "LOCKED" sign, then "CONTENTS: THE WORKOUT" lights up: the book is treasure locked inside.
+- A game for the viewer: "THREE NUMBERS. WATCH THE DIAL." The dial ticks 1, 2, 3 in big close-ups, so people watch closely (and rewatch).
+- Payoff: gears turn, the vault opens, a gold BAZZ plaque appears.
+- The ask is the game: "COMMENT THE THREE NUMBERS ? ? ? I'll send you the first chapter free / link in the comments", which drives comments (the strongest ranking signal) and gives a free lead magnet.
+- Sound effects carry it (clicks, clunks, whoosh), no long talking.
+- Make it vertical 9:16 for Reels; the reference was 16:9.
+
 ## Owner's 5 reference Shorts (studied 4 Dec 2026)
 1. "Steal these 5 visual hooks" (creator tips): quick appearance, fast cuts, walk-in, transition hook, match cut. Motion in the first second, before any words.
 2. Nike x Formula 1 "There's more fast out there": no voice; pure fast picture, sound and a 4-word line at the end. The product is the hero; the brand line closes.
